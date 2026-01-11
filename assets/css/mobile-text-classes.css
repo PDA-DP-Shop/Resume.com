@@ -1,0 +1,52 @@
+/* Mobile Text Utility Classes */
+/* Add these classes to HTML elements that need smaller text on mobile */
+
+@media (max-width: 480px) {
+
+    /* Extra small text - 12px */
+    .mobile-text-xs {
+        font-size: 0.75rem !important;
+    }
+
+    /* Small text - 14px */
+    .mobile-text-sm {
+        font-size: 0.875rem !important;
+    }
+
+    /* Medium text - 16px */
+    .mobile-text-md {
+        font-size: 1rem !important;
+    }
+}
+
+/* 
+HOW TO USE:
+============
+
+Add these classes to your HTML elements where you want smaller text on mobile:
+
+1. For paragraph text:
+   <p class="mobile-text-sm">Your text here</p>
+
+2. For headings:
+   <h3 class="mobile-text-md">Your heading</h3>
+
+3. For footer text:
+   <p class="footer-tagline mobile-text-sm">Create professional resumes...</p>
+
+4. For developer credit:
+   <p class="developer-credit mobile-text-xs">Developed by Devansh Patel</p>
+
+EXAMPLES IN YOUR FOOTER:
+========================
+
+Line 274-275 in index.html:
+<p class="footer-tagline mobile-text-sm">Create professional resumes in minutes.<br>100% Free. Forever.</p>
+
+Line 285 in index.html:
+<p class="mobile-text-sm">© 2026 Resume.com - Made with ❤️ for students and job seekers worldwide.</p>
+
+Line 286 in index.html:
+<p class="developer-credit mobile-text-xs">Developed by <span class="gradient-text">Devansh Patel</span></p>
+
+*/

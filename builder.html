@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build your professional resume for free">
+    <title>Resume Builder - Create Your Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/builder.css">
+    <link rel="stylesheet" href="assets/css/mobile-text-classes.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="builder-page">
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 0.25rem; text-decoration: none; color: inherit;">
+                    <span class="logo-text">Resume</span><span class="gradient-text"
+                        style="margin-left: -7px;">.com</span>
+                </a>
+            </div>
+            <div class="builder-actions">
+                <select id="templateSelector" class="template-select">
+                    <option value="template1">Modern</option>
+                    <option value="template2">Creative</option>
+                    <option value="template3">Student</option>
+                </select>
+                <button id="downloadBtn" class="btn btn-primary">
+                    Download
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Builder Container -->
+    <div class="builder-container">
+
+
+        <!-- Editor Panel -->
+        <div class="editor-panel" id="editorPanel">
+            <div class="editor-header">
+                <h2 class="editor-title">Build Your Resume</h2>
+            </div>
+
+            <div class="editor-content">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-heading">
+                        <span class="section-icon">👤</span>
+                        Personal Information
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" class="mobile-text-xs" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title *</label>
+                            <input type="text" id="jobTitle" class="mobile-text-xs" placeholder="Software Developer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" class="mobile-text-xs" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" class="mobile-text-xs" placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" class="mobile-text-xs" placeholder="New York, USA">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn</label>
+                            <input type="url" id="linkedin" class="mobile-text-xs" placeholder="linkedin.com/in/johndoe">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" rows="4" class="mobile-text-xs"
+                            placeholder="Brief overview of your professional background and career goals..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div class="section-header-with-btn">
+                        <h3 class="section-heading">
+                            <span class="section-icon">🎓</span>
+                            Education
+                        </h3>
+                        <button class="btn-add mobile-text-xs" id="addEducation">+ Add Education</button>
+                    </div>
+                    <div id="educationContainer">
+                        <div class="dynamic-item education-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Degree</label>
+                                    <input type="text" class="edu-degree mobile-text-xs" placeholder="Bachelor of Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Field of Study</label>
+                                    <input type="text" class="edu-field mobile-text-xs" placeholder="Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Institution</label>
+                                    <input type="text" class="edu-school mobile-text-xs" placeholder="University Name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Year</label>
+                                    <input type="text" class="edu-year mobile-text-xs" placeholder="2020 - 2024">
+                                </div>
+                            </div>
+                            <button class="btn-remove mobile-text-xs" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <div class="section-header-with-btn">
+                        <h3 class="section-heading">
+                            <span class="section-icon">💼</span>
+                            Work Experience
+                        </h3>
+                        <button class="btn-add mobile-text-xs" id="addExperience">+ Add Experience</button>
+                    </div>
+                    <div id="experienceContainer">
+                        <div class="dynamic-item experience-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="exp-title mobile-text-xs" placeholder="Software Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" class="exp-company mobile-text-xs" placeholder="Company Name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <input type="text" class="exp-duration mobile-text-xs" placeholder="Jan 2023 - Present">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="exp-description mobile-text-xs" rows="3"
+                                    placeholder="• Developed web applications&#10;• Collaborated with team members&#10;• Improved system performance"></textarea>
+                            </div>
+                            <button class="btn-remove mobile-text-xs" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <h3 class="section-heading">
+                        <span class="section-icon">⚡</span>
+                        Skills
+                    </h3>
+                    <div class="form-group">
+                        <label for="skills">Skills (comma-separated)</label>
+                        <textarea id="skills" rows="3" class="mobile-text-xs"   
+                            placeholder="JavaScript, React, Node.js, Python, Git, Problem Solving"></textarea>
+                        <small class="form-hint">Separate each skill with a comma</small>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div class="section-header-with-btn">
+                        <h3 class="section-heading">
+                            <span class="section-icon">🚀</span>
+                            Projects
+                        </h3>
+                        <button class="btn-add mobile-text-xs" id="addProject">+ Add Project</button>
+                    </div>
+                    <div id="projectsContainer">
+                        <div class="dynamic-item project-item">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Project Name</label>
+                                    <input type="text" class="proj-name mobile-text-xs" placeholder="E-commerce Website">
+                                </div>
+                                <div class="form-group">
+                                    <label>Technologies</label>
+                                    <input type="text" class="proj-tech mobile-text-xs" placeholder="React, Node.js, MongoDB">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="proj-description mobile-text-xs" rows="2"
+                                    placeholder="Brief description of the project and your role"></textarea>
+                            </div>
+                            <button class="btn-remove mobile-text-xs" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Tab Navigation -->
+            <div class="mobile-tabs">
+                <button class="tab-btn active mobile-text-md" data-tab="editor">✏️ Edit</button>
+                <button class="tab-btn mobile-text-md" data-tab="preview">👁️ Preview</button>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel" id="previewPanel">
+            <div class="preview-header">
+                <h3 class="preview-title">Live Preview</h3>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" id="zoomOut">-</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="zoom-btn" id="zoomIn">+</button>
+                </div>
+            </div>
+            <div class="preview-container">
+                <div class="preview-wrapper" id="previewWrapper">
+                    <!-- Resume Preview (Template 1 - Default) -->
+                    <div id="resumePreview" class="resume-template template1">
+                        <div class="resume-header">
+                            <h1 class="resume-name" id="preview-name">Your Name</h1>
+                            <div class="resume-title" id="preview-job-title">Job Title</div>
+                            <div class="resume-contact">
+                                <span id="preview-email">email@example.com</span>
+                                <span id="preview-phone" class="contact-divider">+1 234 567 8900</span>
+                                <span id="preview-location" class="contact-divider">Location</span>
+                                <span id="preview-linkedin" class="contact-divider">LinkedIn</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-section" id="preview-summary-section">
+                            <h2 class="resume-section-title">Professional Summary</h2>
+                            <p class="resume-summary" id="preview-summary">Your professional summary will appear here...
+                            </p>
+                        </div>
+
+                        <div class="resume-section" id="preview-education-section">
+                            <h2 class="resume-section-title">Education</h2>
+                            <div id="preview-education"></div>
+                        </div>
+
+                        <div class="resume-section" id="preview-experience-section">
+                            <h2 class="resume-section-title">Work Experience</h2>
+                            <div id="preview-experience"></div>
+                        </div>
+
+                        <div class="resume-section" id="preview-skills-section">
+                            <h2 class="resume-section-title">Skills</h2>
+                            <div class="resume-skills" id="preview-skills"></div>
+                        </div>
+
+                        <div class="resume-section" id="preview-projects-section">
+                            <h2 class="resume-section-title">Projects</h2>
+                            <div id="preview-projects"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Tab Navigation -->
+            <div class="mobile-tabs">
+                <button class="tab-btn active mobile-text-md" data-tab="editor">✏️ Edit</button>
+                <button class="tab-btn mobile-text-md" data-tab="preview">👁️ Preview</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="assets/js/builder.js"></script>
+</body>
+
+</html>
